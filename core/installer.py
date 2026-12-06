@@ -7,7 +7,6 @@ from pathlib import Path
 
 from core.config import USER_AGENT
 
-# Файл сборки можно будет передавать другим людям, поэтому ссылкам из него не верим на слово.
 ALLOWED_URL_PREFIX = "https://cdn.modrinth.com/"
 CHUNK = 1 << 16
 
@@ -18,10 +17,10 @@ class InstallError(Exception):
 
 @dataclass
 class Report:
-    installed: list = field(default_factory=list)  # скачано сейчас
-    skipped: list = field(default_factory=list)  # уже лежали, хеш совпал
-    problems: list = field(default_factory=list)  # тексты для человека
-    trashed: list = field(default_factory=list)  # убрано в корзину (при синхронизации)
+    installed: list = field(default_factory=list)
+    skipped: list = field(default_factory=list)
+    problems: list = field(default_factory=list)
+    trashed: list = field(default_factory=list)
 
 
 def http_open(url: str):
@@ -56,7 +55,7 @@ def _download(url: str, dest: Path, expected: str, open_url) -> None:
 def install(pack, mods_dir, open_url=http_open, log=print) -> Report:
     """Кладёт моды сборки в mods_dir. Чужие файлы не трогает и не удаляет; одна ошибка не прерывает остальные."""
     mods_dir = Path(mods_dir)
-    if not mods_dir.is_dir():  # не создаём: опечатка в пути не должна плодить папки
+    if not mods_dir.is_dir():
         raise InstallError(f"Папка не найдена: {mods_dir}")
     report = Report()
     for mod in pack.mods:
