@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 APP_DIR_NAME = ".mloader"
-ENV_HOME = "MLOADER_HOME"  # переопределяет папку данных целиком (портативный режим, тесты)
+ENV_HOME = "MLOADER_HOME"
 
 
 def data_dir() -> Path:
@@ -55,7 +55,7 @@ def last_mods_dir() -> str:
         return ""
     path = Path(value)
     for candidate in (path, *path.parents):
-        if candidate.parent == candidate:  # корень диска как стартовая папка бесполезен
+        if candidate.parent == candidate:
             break
         if candidate.is_dir():
             return str(candidate)
